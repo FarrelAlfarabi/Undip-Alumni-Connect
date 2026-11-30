@@ -28,8 +28,14 @@ Future<Map<String, dynamic>?> defaultProfileFetcher(String id) async {
       .eq('id', id)
       .maybeSingle();
   if (row == null) return null;
+  final me = Supabase.instance.client.auth.currentUser;
+  final mine = withSessionEmail(
+    row,
+    sessionUserId: me?.id,
+    sessionEmail: me?.email,
+  );
   final urls = await AvatarRepository().urlsById(id: id);
-  return {...row, if (urls[id] != null) 'avatar_url': urls[id]};
+  return {...mine, if (urls[id] != null) 'avatar_url': urls[id]};
 }
 
 // Indonesian, shown through tr() by the Welcome screen.

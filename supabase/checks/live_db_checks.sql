@@ -106,6 +106,11 @@ select check_name, ok, detail from (
          'the app cannot read it: grant select (' || c.column_name || ') on alumni_profiles to authenticated'
     from information_schema.columns c
    where c.table_schema = 'public' and c.table_name = 'alumni_profiles'
+     and c.column_name <> 'email'
+  union all
+  select 'signed in members cannot read each other''s alumni_profiles.email',
+         not has_column_privilege('authenticated', 'public.alumni_profiles', 'email', 'select'),
+         'every member can read every alumni email: apply 20261130120000_hide_member_email.sql'
   union all
   -- 10. Strangers cannot read the alumni table (emails, auth ids).
   select 'anon cannot read alumni_profiles.email',

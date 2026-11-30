@@ -14,7 +14,6 @@ void main() {
     for (final c in [
       'id',
       'name',
-      'email',
       'faculty',
       'major',
       'graduation_year',
