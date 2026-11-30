@@ -42,7 +42,7 @@ select jt.expect_error(format($q$select admin_sponsor_save(%L, null, 'A', 'https
 
 -- Temporary allow-list (20261128100000): the five white-logo addresses pass
 -- (saved and removed again so the counts below stay the same), near misses do not.
-select admin_sponsor_delete((select v from t_ids where k = 'clara'), admin_sponsor_save((select v from t_ids where k = 'clara'), null, 'W', 'https://lingkaran-ikafe.vercel.app/sponsors/' || n || '-white.jpg', 'https://a.b', null, null, 1, true)) from unnest(array['jamkrindo','jamkrindo-syariah','nindya-karya','dw-makeup','streetcaxx']) as n;
+select admin_sponsor_delete((select v from t_ids where k = 'clara'), admin_sponsor_save((select v from t_ids where k = 'clara'), null, 'W', 'https://lingkaran-ikafe.vercel.app/sponsors/' || n || '-white.jpg', 'https://a.b', null, null, 1, true)) from unnest(array['jamkrindo','jamkrindo-syariah','nindya-karya','dw-makeup','streetcaxx','gemilang-umroh']) as n;
 select jt.assert((select count(*) from admin_sponsor_list((select v from t_ids where k = 'clara'))) = 0, 'the five white-logo addresses were accepted and removed');
 select jt.expect_error(format($q$select admin_sponsor_save(%L, null, 'A', %L, 'https://a.b', null, null, 1, true)$q$, (select v from t_ids where k = 'clara'), u), 'invalid_input')
   from unnest(array[
