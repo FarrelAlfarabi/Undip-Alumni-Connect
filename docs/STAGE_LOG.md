@@ -452,3 +452,6 @@ Bug hunt: admin_members_list stopped at 1000 rows, so with 1885 members the ones
 - Removed "closed test / use test data / no real CV" notes (consent screen, About, policy banner, docs). Added a light beta note ("masih versi beta, kirim masukan").
 - Privacy text (ID and EN) fixed: CVs are private, real email-code login, honest remaining limit. Policy version 2026-11-28 (users accept again).
 - Welcome line now "Beta. Bukan layanan resmi Universitas Diponegoro." No data or migration changes. `old-database` untouched.
+
+## 2026-11-30 Job type with Magang
+- Jobs had no type. Added optional job type (Penuh waktu, Paruh waktu, Kontrak, Magang) on post form, edit form, Job Board filter "Tipe", and labels on card, detail and Home. Migration 20261130100000_job_type (rollback: supabase/rollback_job_type.sql). Old posts stay empty.

@@ -1,3 +1,4 @@
+import '../util/job_types.dart';
 import '../nav/back_guard.dart';
 
 import 'package:flutter/material.dart';
@@ -177,6 +178,7 @@ class _MyJobPostingsScreenState extends State<MyJobPostingsScreen> {
       'portfolio': j['require_portfolio'] == true,
       'cover_note': j['require_cover_note'] == true,
     };
+    String? jobType = j['job_type'] as String?;
     final save = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -213,6 +215,23 @@ class _MyJobPostingsScreenState extends State<MyJobPostingsScreen> {
                       ),
                     ),
                   ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: DropdownButtonFormField<String?>(
+                    key: const Key('edit-job-type'),
+                    initialValue: kJobTypes.containsKey(jobType) ? jobType : null,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: tr('Job type'),
+                      border: const OutlineInputBorder(),
+                    ),
+                    items: [
+                      for (final e in kJobTypes.entries)
+                        DropdownMenuItem(value: e.key, child: Text(e.value)),
+                    ],
+                    onChanged: (v) => setInner(() => jobType = v),
+                  ),
+                ),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -259,6 +278,7 @@ class _MyJobPostingsScreenState extends State<MyJobPostingsScreen> {
         'p_company': company.text,
         'p_description': desc.text,
         'p_contact': contact.text,
+        'p_job_type': jobType ?? '',
         'p_require_cv': require['cv'],
         'p_require_linkedin': require['linkedin'],
         'p_require_portfolio': require['portfolio'],

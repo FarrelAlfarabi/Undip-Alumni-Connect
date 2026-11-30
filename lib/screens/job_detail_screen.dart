@@ -1,3 +1,4 @@
+import '../util/job_types.dart';
 import '../nav/back_guard.dart';
 
 import 'package:flutter/material.dart';
@@ -211,6 +212,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
                       if ((widget.job['industry'] as String?)?.isNotEmpty ==
                           true)
                         widget.job['industry'] as String,
+                      ?jobTypeLabel(widget.job['job_type']),
                     ].join(' · '),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
