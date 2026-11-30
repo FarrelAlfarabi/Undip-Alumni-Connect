@@ -1,3 +1,4 @@
+import '../util/job_types.dart';
 import '../nav/back_guard.dart';
 
 import '../data/stale_cache.dart';
@@ -65,6 +66,7 @@ class _JobBoardScreenState extends State<JobBoardScreen> {
   String _company = kAllFilter;
   // Default shows only open jobs; closed ones are one tap away.
   String _status = 'Dibuka';
+  String _type = kAllFilter;
 
   late final SearchDebounce _searchDebounce;
 
@@ -114,6 +116,9 @@ class _JobBoardScreenState extends State<JobBoardScreen> {
         return false;
       }
       if (_company != kAllFilter && j['company'] != _company) return false;
+      if (_type != kAllFilter && jobTypeLabel(j['job_type']) != _type) {
+        return false;
+      }
       if (_status == 'Dibuka' && jobIsClosed(j)) return false;
       if (_status == 'Ditutup' && !jobIsClosed(j)) return false;
       if (query.isNotEmpty) {
@@ -134,6 +139,7 @@ class _JobBoardScreenState extends State<JobBoardScreen> {
       _searchController.text.isNotEmpty ||
       _industry != kAllFilter ||
       _company != kAllFilter ||
+      _type != kAllFilter ||
       _status != 'Dibuka';
 
   void _clearFilters() {
@@ -142,6 +148,7 @@ class _JobBoardScreenState extends State<JobBoardScreen> {
       _industry = kAllFilter;
       _company = kAllFilter;
       _status = 'Dibuka';
+      _type = kAllFilter;
     });
   }
 
@@ -260,12 +267,28 @@ class _JobBoardScreenState extends State<JobBoardScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  child: FilterDropdown(
-                    key: const Key('job-status-filter'),
-                    label: 'Status',
-                    value: _status,
-                    options: const ['Dibuka', 'Ditutup', 'Semua'],
-                    onChanged: (v) => setState(() => _status = v),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: FilterDropdown(
+                          key: const Key('job-type-filter'),
+                          label: tr('Tipe'),
+                          value: _type,
+                          options: [kAllFilter, ...kJobTypes.values],
+                          onChanged: (v) => setState(() => _type = v),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: FilterDropdown(
+                          key: const Key('job-status-filter'),
+                          label: 'Status',
+                          value: _status,
+                          options: const ['Dibuka', 'Ditutup', 'Semua'],
+                          onChanged: (v) => setState(() => _status = v),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 if (_hasActiveFilters)
@@ -374,6 +397,7 @@ class _JobCard extends StatelessWidget {
                     job['company'] as String? ?? '',
                     if ((job['industry'] as String?)?.isNotEmpty == true)
                       job['industry'] as String,
+                    ?jobTypeLabel(job['job_type']),
                   ].join(' · '),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,

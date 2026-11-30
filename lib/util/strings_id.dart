@@ -110,6 +110,8 @@ final Map<String, String> kIndonesian = {
   'This removes your account from Lingkaran.':
       'Ini menghapus akunmu dari Lingkaran.',
   'Industry': 'Industri',
+  'Job type': 'Tipe pekerjaan',
+  'Tipe': 'Tipe',
   'Year': 'Angkatan',
   'Major': 'Jurusan',
   'Couldn\'t load this right now.': 'Tidak bisa memuat ini sekarang.',

@@ -1,3 +1,4 @@
+import '../util/job_types.dart';
 import 'package:flutter/material.dart';
 
 import '../util/app_language.dart';
@@ -84,6 +85,7 @@ class _PostJobScreenState extends State<PostJobScreen> {
   final _industryController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _contactController = TextEditingController();
+  String? _jobType;
   final _titleFocus = FocusNode();
   bool _notifyOnApply = true;
   bool _requireCv = false;
@@ -175,6 +177,7 @@ class _PostJobScreenState extends State<PostJobScreen> {
         'title': _titleController.text.trim(),
         'company': _companyController.text.trim(),
         'industry': _industryController.text.trim(),
+        'job_type': _jobType,
         'description': _descriptionController.text.trim(),
         'contact_info': _contactController.text.trim(),
         'notify_on_apply': _notifyOnApply,
@@ -253,6 +256,23 @@ class _PostJobScreenState extends State<PostJobScreen> {
                       validator: (v) => (v == null || v.trim().isEmpty)
                           ? tr('Required')
                           : null,
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField<String?>(
+                      key: const Key('post-job-type'),
+                      initialValue: _jobType,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: tr('Job type'),
+                        border: const OutlineInputBorder(),
+                      ),
+                      items: [
+                        for (final e in kJobTypes.entries)
+                          DropdownMenuItem(value: e.key, child: Text(e.value)),
+                      ],
+                      onChanged: _saving
+                          ? null
+                          : (v) => setState(() => _jobType = v),
                     ),
                     const SizedBox(height: 16),
                     TextFormField(
