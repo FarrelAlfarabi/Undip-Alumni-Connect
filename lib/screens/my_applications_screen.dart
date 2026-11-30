@@ -1,3 +1,4 @@
+import '../util/job_types.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -150,6 +151,7 @@ class _MyApplicationsScreenState extends State<MyApplicationsScreen> {
                         subtitle: Text(
                           [
                             job['company'] as String? ?? '',
+                            ?jobTypeLabel(job['job_type']),
                             'Dilamar ${_date(r['applied_at'])}',
                             status,
                           ].where((s) => s.isNotEmpty).join(' · '),

@@ -44,7 +44,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Intern Role'), findsOneWidget);
     expect(find.text('Staff Role'), findsOneWidget);
-    expect(find.textContaining('Magang'), findsOneWidget);
+    expect(find.byKey(const Key('job-type-chip')), findsNWidgets(2));
+    expect(find.text('Magang'), findsOneWidget);
     await t.tap(find.byKey(const Key('job-type-filter')));
     await t.pumpAndSettle();
     await t.tap(find.text('Magang').last);
@@ -65,7 +66,8 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.textContaining('Magang'), findsOneWidget);
+    expect(find.byKey(const Key('job-type-chip')), findsOneWidget);
+    expect(find.text('Magang'), findsOneWidget);
   });
 
   testWidgets('poster can change the type when editing', (t) async {
