@@ -378,6 +378,7 @@ class _MyJobPostingsScreenState extends State<MyJobPostingsScreen> {
                         subtitle: Text(
                           [
                             j['company'] as String? ?? '',
+                            ?jobTypeLabel(j['job_type']),
                             if (n != null)
                               '$n ${n == 1 ? 'applicant' : 'applicants'}',
                             if (hidden) 'Hidden by an admin',

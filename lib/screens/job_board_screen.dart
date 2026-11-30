@@ -1,3 +1,4 @@
+import '../widgets/job_type_chip.dart';
 import '../util/job_types.dart';
 import '../nav/back_guard.dart';
 
@@ -391,13 +392,19 @@ class _JobCard extends StatelessWidget {
                     JobStatusChip(job: job),
                   ],
                 ),
+                if (jobTypeLabel(job['job_type']) != null) ...[
+                  const SizedBox(height: 4),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: JobTypeChip(job: job),
+                  ),
+                ],
                 const SizedBox(height: 2),
                 Text(
                   [
                     job['company'] as String? ?? '',
                     if ((job['industry'] as String?)?.isNotEmpty == true)
                       job['industry'] as String,
-                    ?jobTypeLabel(job['job_type']),
                   ].join(' · '),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,

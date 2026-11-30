@@ -455,3 +455,4 @@ Bug hunt: admin_members_list stopped at 1000 rows, so with 1885 members the ones
 
 ## 2026-11-30 Job type with Magang
 - Jobs had no type. Added optional job type (Penuh waktu, Paruh waktu, Kontrak, Magang) on post form, edit form, Job Board filter "Tipe", and labels on card, detail and Home. Migration 20261130100000_job_type (rollback: supabase/rollback_job_type.sql). Old posts stay empty.
+- Job type now also shows as a chip on job cards and detail (my postings and applications list it in the subtitle).
