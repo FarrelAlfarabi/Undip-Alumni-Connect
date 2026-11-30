@@ -37,7 +37,7 @@ Run by {{OPERATOR}}. Contact: {{CONTACT_EMAIL}}.
 - Service providers who store or deliver the app for us: Supabase (database and file storage, server region Singapore), Vercel (web hosting, mainly the United States), GitHub (code and test builds, no user data) and Google Fonts (fonts for the web and app). Your data is therefore processed outside Indonesia, the EU and India. We have a contract or the standard terms of each provider, and we share only what each one needs to do its job.
 - Product photos are kept in public storage. Anyone who has the exact link can open them. CV files are kept private and can only be opened, through a temporary link, by the poster of the job you applied to.
 - Sponsors: the app shows paid sponsor banners on Home, always with the label "Disponsori" (Sponsored). Tapping a banner opens a website outside the app that we do not control and that has its own privacy policy. We only count how many times each banner is shown and tapped, as a number per sponsor per day, with no name, device or personal data about you.
-- You sign in with a code sent to your email. Honest limit of this beta version: the profile data of other verified members, including email, can still be read by fellow members through the app. This is a known gap and we are fixing it.
+- You sign in with a code sent to your email. Other members cannot see your email. Only you and the app admins can.
 
 ## 5. What stays only on your device
 - A PIN (stored only as a salted hash), your remembered profile id, your name, a masked email, and your fingerprint choice. They are kept in the phone's secure storage.

@@ -4,6 +4,11 @@ Older stages (0 to 9): docs/archive/STAGE_LOG_ARCHIVE.md
 
 If a session ends early, continue from the last entry here.
 
+## Hide member emails from other members (30 Nov 2026)
+- Migration 20261130120000 revokes select on alumni_profiles.email from anon and authenticated (no other column changes). Rollback: supabase/rollback_hide_member_email.sql.
+- kProfileColumns has no email; your own email comes from the sign-in (withSessionEmail). Profile setup fallback looks up by user_id, not email.
+- Privacy text no longer admits the email gap; policy version 2026-11-30 (everyone accepts again). Test: test/security_fixes/hide_member_email_test.dart.
+
 ## Sponsor grid on Welcome and PIN lock (28 Nov 2026)
 - SponsorSlot shows all sponsors at once as a still grid (SponsorGrid, white tiles, 4 per row, tiles at most 110 px for 1 to 3). Home keeps the carousel. Flag kStartScreensUseGrid.
 - Views: every sponsor counted once when half the grid is on screen; taps still ask first. On 360x640 the "Ganti akun" link needs a scroll.
