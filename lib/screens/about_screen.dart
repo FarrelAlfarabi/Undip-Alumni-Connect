@@ -22,38 +22,42 @@ class AboutScreen extends StatelessWidget {
             future: AppInfo.load(),
             builder: (context, snap) {
               final info = snap.data;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    info?.fullLabel ?? 'Lingkaran BETA',
-                    key: const Key('about-version'),
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    tr(
-                      'Lingkaran is still in beta. Things can change and bugs may '
-                      'appear. Use "Send feedback" when something looks wrong.',
+              // Scrolls: the operator name and address can be long, and big
+              // text on a small phone would overflow the screen.
+              return SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      info?.fullLabel ?? 'Lingkaran BETA',
+                      key: const Key('about-version'),
+                      style: theme.textTheme.titleMedium,
                     ),
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    tr('Who runs this app'),
-                    style: theme.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    trf('{0}\n{1}\nEmail: {2}', [
-                      kOperatorName,
-                      kOperatorAddress,
-                      kContactEmail,
-                    ]),
-                    key: const Key('about-operator'),
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ],
+                    const SizedBox(height: 12),
+                    Text(
+                      tr(
+                        'Lingkaran is still in beta. Things can change and bugs may '
+                        'appear. Use "Send feedback" when something looks wrong.',
+                      ),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      tr('Who runs this app'),
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      trf('{0}\n{1}\nEmail: {2}', [
+                        kOperatorName,
+                        kOperatorAddress,
+                        kContactEmail,
+                      ]),
+                      key: const Key('about-operator'),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
               );
             },
           ),
