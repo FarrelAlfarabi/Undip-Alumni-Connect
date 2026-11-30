@@ -4,6 +4,10 @@ Older stages (0 to 9): docs/archive/STAGE_LOG_ARCHIVE.md
 
 If a session ends early, continue from the last entry here.
 
+## Privacy operator: IKAFE Undip (30 Nov 2026)
+- kOperatorName is IKAFE Undip (Farrel's choice, data controller). Section 4 of both policy texts names Bigma as the party that builds and runs the app for Ikafe.
+- kOperatorAddress is a [FILL IN] marker until IKAFE confirms its postal address, so the release gate (build-apk) fails on purpose until then.
+
 ## Hide member emails from other members (30 Nov 2026)
 - Migration 20261130120000 revokes select on alumni_profiles.email from anon and authenticated (no other column changes). Rollback: supabase/rollback_hide_member_email.sql.
 - kProfileColumns has no email; your own email comes from the sign-in (withSessionEmail). Profile setup fallback looks up by user_id, not email.
