@@ -34,6 +34,7 @@ Run by {{OPERATOR}}. Contact: {{CONTACT_EMAIL}}.
 - Businesses and products are visible to verified alumni. Admins can hide them.
 - Your NIB is seen only by Ikafe admins, to check it. Other alumni see only the blue verified badge on your business, not the NIB number.
 - The Ikafe admins (a small named group) can see reports, feedback and businesses waiting for review.
+- Bigma builds and runs Lingkaran for Ikafe. Bigma handles your data only to run the app, on Ikafe's instructions, and does not use it for anything else.
 - Service providers who store or deliver the app for us: Supabase (database and file storage, server region Singapore), Vercel (web hosting, mainly the United States), GitHub (code and test builds, no user data) and Google Fonts (fonts for the web and app). Your data is therefore processed outside Indonesia, the EU and India. We have a contract or the standard terms of each provider, and we share only what each one needs to do its job.
 - Product photos are kept in public storage. Anyone who has the exact link can open them. CV files are kept private and can only be opened, through a temporary link, by the poster of the job you applied to.
 - Sponsors: the app shows paid sponsor banners on Home, always with the label "Disponsori" (Sponsored). Tapping a banner opens a website outside the app that we do not control and that has its own privacy policy. We only count how many times each banner is shown and tapped, as a number per sponsor per day, with no name, device or personal data about you.
