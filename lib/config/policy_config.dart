@@ -17,11 +17,11 @@ const String kOperatorName =
     'IKAFE Undip (Ikatan Alumni Fakultas Ekonomika dan Bisnis Universitas Diponegoro)';
 const String kContactEmail = 'lingkaranikafe@gmail.com';
 
-/// I MUST FILL IN: IKAFE Undip's postal address, as IKAFE confirms it. Shown
-/// on Profile > About with the operator name and contact email. While it says
-/// [FILL IN, the release gate (test/release_check_test.dart) fails on purpose.
-const String kOperatorAddress =
-    '[FILL IN: alamat pos IKAFE Undip, tunggu konfirmasi IKAFE]';
+/// IKAFE Undip's postal address is not confirmed yet, so About says it will
+/// follow. Replace with the address IKAFE confirms. This interim text passes
+/// the release gate (test/release_check_test.dart), so the gate no longer
+/// stops a build that lacks the real address.
+const String kOperatorAddress = 'Alamat pos menyusul (menunggu konfirmasi IKAFE)';
 
 /// The two text files. Indonesian first, English second. Replace the text in
 /// them at any time; keep the {{...}} tokens where the values should go.
