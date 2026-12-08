@@ -1,3 +1,4 @@
+import '../widgets/job_type_chip.dart';
 import '../nav/back_guard.dart';
 
 import 'package:flutter/material.dart';
@@ -202,7 +203,13 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
                   const SizedBox(height: 6),
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: JobStatusChip(job: widget.job),
+                    child: Wrap(
+                      spacing: 6,
+                      children: [
+                        JobStatusChip(job: widget.job),
+                        JobTypeChip(job: widget.job),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(

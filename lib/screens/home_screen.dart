@@ -1,3 +1,4 @@
+import '../util/job_types.dart';
 import '../nav/back_guard.dart';
 
 import 'package:flutter/material.dart';
@@ -1071,6 +1072,7 @@ class _JobRow extends StatelessWidget {
       company,
       if ((job['industry'] as String?)?.isNotEmpty == true)
         job['industry'] as String,
+      ?jobTypeLabel(job['job_type']),
     ].where((s) => s.isNotEmpty).join(' · ');
     final even = index.isEven;
     return Semantics(

@@ -98,16 +98,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       var updated = await _updateById(widget.profile['id'] as String);
 
       if (updated == null) {
-        // Our cached id is stale -- look the row up again by email (a
-        // stable natural key untouched by a reset regenerating ids) and
-        // retry once with whatever id it has now.
-        final email = widget.profile['email'] as String?;
-        final fresh = email == null
+        // Our cached id is stale -- look the row up again by the sign-in
+        // (members cannot filter on email any more) and retry once with
+        // whatever id it has now.
+        final uid = Supabase.instance.client.auth.currentUser?.id;
+        final fresh = uid == null
             ? null
             : await Supabase.instance.client
                   .from('alumni_profiles')
                   .select('id')
-                  .eq('email', email)
+                  .eq('user_id', uid)
                   .maybeSingle();
         if (fresh != null) {
           updated = await _updateById(fresh['id'] as String);

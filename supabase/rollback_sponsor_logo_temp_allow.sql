@@ -8,6 +8,7 @@ update sponsors set image_url = 'https://hotbjigrocdofykrlsef.supabase.co/storag
 update sponsors set image_url = 'https://hotbjigrocdofykrlsef.supabase.co/storage/v1/object/public/sponsor-images/nindya-karya.jpg' where id = 'd0d0d0d0-0000-4000-8000-000000000503' and image_url like 'https://lingkaran-ikafe.vercel.app/%';
 update sponsors set image_url = 'https://hotbjigrocdofykrlsef.supabase.co/storage/v1/object/public/sponsor-images/dw-makeup.jpg' where id = 'd0d0d0d0-0000-4000-8000-000000000505' and image_url like 'https://lingkaran-ikafe.vercel.app/%';
 update sponsors set image_url = 'https://hotbjigrocdofykrlsef.supabase.co/storage/v1/object/public/sponsor-images/streetcaxx.jpg' where id = 'd0d0d0d0-0000-4000-8000-000000000506' and image_url like 'https://lingkaran-ikafe.vercel.app/%';
+update sponsors set image_url = 'https://hotbjigrocdofykrlsef.supabase.co/storage/v1/object/public/sponsor-images/gemilang-umroh.jpg' where id = 'd0d0d0d0-0000-4000-8000-000000000504' and image_url like 'https://lingkaran-ikafe.vercel.app/%';
 
 alter table sponsors drop constraint if exists sponsors_image_url_check;
 alter table sponsors add constraint sponsors_image_url_check

@@ -37,7 +37,7 @@ Dikelola oleh {{OPERATOR}}. Kontak: {{CONTACT_EMAIL}}.
 - Penyedia layanan yang menyimpan atau mengantarkan aplikasi untuk kami: Supabase (database dan penyimpanan file, server di Singapura), Vercel (hosting web, terutama Amerika Serikat), GitHub (kode dan build uji, tanpa data pengguna), dan Google Fonts (huruf untuk web dan aplikasi). Karena itu data Anda diproses di luar Indonesia, Uni Eropa, dan India. Kami memakai kontrak atau ketentuan standar tiap penyedia, dan hanya membagikan yang dibutuhkan untuk tugasnya.
 - Foto produk disimpan di penyimpanan publik. Siapa pun yang punya tautan persisnya bisa membukanya. File CV disimpan privat dan hanya bisa dibuka lewat tautan sementara oleh pemasang lowongan yang Anda lamar.
 - Sponsor: aplikasi menampilkan spanduk sponsor berbayar di Beranda, selalu dengan label "Disponsori". Mengetuk spanduk membuka situs di luar aplikasi yang tidak kami kelola dan punya kebijakan privasinya sendiri. Kami hanya menghitung berapa kali tiap spanduk tampil dan diketuk, sebagai angka per sponsor per hari, tanpa nama, perangkat, atau data pribadi Anda.
-- Masuk ke aplikasi memakai kode yang dikirim ke email Anda. Batasan jujur versi beta ini: data profil anggota terverifikasi lain, termasuk email, masih bisa terbaca oleh sesama anggota lewat aplikasi. Ini kekurangan yang diketahui dan sedang kami perbaiki.
+- Masuk ke aplikasi memakai kode yang dikirim ke email Anda. Anggota lain tidak bisa melihat email Anda. Hanya Anda dan admin aplikasi yang bisa.
 
 ## 5. Data yang hanya ada di perangkat Anda
 - PIN (hanya disimpan sebagai hash dengan salt), id profil yang diingat, nama Anda, email yang disamarkan, dan pilihan sidik jari. Semuanya disimpan di penyimpanan aman ponsel.
